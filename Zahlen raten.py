@@ -1,23 +1,32 @@
 import random
 
-#1 Computer wählt eine Zahl
-geheimnis = random.randint(1, 100)
-versuche = 0
+class ZahlenRaten:
+    def __init__(self):  #was beim Start passiert
+        self.geheimnis = random.randint(1, 100)
+        self.versuche = 0
 
-print("ich habe mir eine Zahl zwischen 1 und 100 ausgedacht")
+    def raten(self):
+        return int(input("Nenne eine Zahl zwischen 1 und 100: "))
 
-while True:
-    try:
-        raten = int(input("Nenne eine Zahl zwischen 1 und 100"))
-        versuche += 1
 
-        if raten < geheimnis:
-            print("Zahl ist zu niedrig")
-        elif raten > geheimnis:
-            print("Zahl ist zu hoch")
-        else:
-            print(f"Treffer! Du hast die {geheimnis} in {versuche} Versuchen erraten.")
-            break
+    def spielen(self):
+        print("ich habe mir eine Zahl zwischen 1 und 100 ausgedacht")
+        pass
+        while True:
+            try:
+                zahl = self.raten()
+                self.versuche += 1
+                if zahl < self.geheimnis:
+                    print("Zahl ist zu niedrig")
+                elif zahl > self.geheimnis:
+                    print("Zahl ist zu hoch")
+                else:
+                    print(f"Treffer! Du hast die {self.geheimnis} in {self.versuche} Versuchen erraten.")
+                    break
+            except ValueError:
+                print("Bitte Zahl zwischen 1 und 100 eingeben")
+        pass
 
-    except ValueError:
-        print("Bitte Zahl zwischen 1 und 100 eingeben")
+
+spiel = ZahlenRaten()
+spiel.spielen()
